@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburg Kurs Sistemi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Giriş Səhifəsi */
+        #loginPage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 3.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .logo h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #444;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .form-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-accounts {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .demo-accounts p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Navbar */
+        nav {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .role-badge {
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: capitalize;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-small:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+
+        /* Ümumi Container */
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .container h1 {
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Dərslər List */
+        .lessons-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .lesson-item {
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: #fafafa;
+        }
+
+        .lesson-item:hover {
+            background: #f0f2ff;
+            transform: translateX(5px);
+        }
+
+        .lesson-info h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .lesson-meta {
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
+        .lesson-desc {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .lesson-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .view-btn {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .view-btn:hover {
+            background: #bbdefb;
+        }
+
+        .edit-btn {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .edit-btn:hover {
+            background: #c8e6c9;
+        }
+
+        .delete-btn {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .delete-btn:hover {
+            background: #ffcdd2;
+        }
+
+        /* Admin Panel Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: #495057;
+            background: #f8f9fa;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Tələbə listi */
+        .students-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+            background: #fafafa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .student-item:hover {
+            background: #f0f2ff;
+            transform: translateX(5px);
+        }
+
+        .student-info h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .student-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .student-meta i {
+            margin-right: 5px;
+        }
+
+        .student-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-active {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .course-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Tələbə detalları */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-field {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail-field label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .detail-field span {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Form actions */
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        /* Bildiriş Modalı */
+        .notification-modal .modal-content {
+            max-width: 400px;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .notification-actions button {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+                padding: 10px 15px;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .student-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .student-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Giriş Səhifəsi -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Hamburg Kurs Sistemi</h1>
+                <p>Müəllim, Tələbə və Admin Paneli</p>
+            </div>
+            
+            <div class="login-form">
+                <!-- Giriş Formu -->
+                <div id="loginForm">
+                    <h2>Daxil ol</h2>
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Şifrə:</label>
+                        <input type="password" id="loginPassword" placeholder="********">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginRole">Rol seçin:</label>
+                        <select id="loginRole">
+                            <option value="student">Tələbə</option>
+                            <option value="teacher">Müəllim</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button id="loginBtn" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Daxil ol
+                    </button>
+                    
+                    <div class="form-footer">
+                        <p>Hesabınız yoxdur? 
+                            <a href="#" id="showRegister">Tələbə qeydiyyatı</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Qeydiyyat Formu -->
+                <div id="registerForm" class="hidden">
+                    <h2>Tələbə Qeydiyyatı</h2>
+                    <div class="form-group">
+                        <label for="regName">Ad və Soyad:</label>
+                        <input type="text" id="regName" placeholder="Adınız və soyadınız">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email:</label>
+                        <input type="email" id="regEmail" placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Şifrə:</label>
+                        <input type="password" id="regPassword" placeholder="Ən azı 6 simvol">
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Şifrə təsdiqi:</label>
+                        <input type="password" id="regConfirmPassword" placeholder="Şifrəni təkrar edin">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Telefon:</label>
+                        <input type="tel" id="regPhone" placeholder="+994 XX XXX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label for="regCourse">Kurs seçin:</label>
+                        <select id="regCourse">
+                            <option value="">Seçin</option>
+                            <option value="frontend">Frontend Developer</option>
+                            <option value="backend">Backend Developer</option>
+                            <option value="fullstack">Fullstack Developer</option>
+                            <option value="design">Veb Dizayn</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button id="registerBtn" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> Qeydiyyatdan keç
+                        </button>
+                        <button id="cancelRegister" class="btn-secondary">
+                            <i class="fas fa-times"></i> Ləğv et
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="demo-accounts">
+                    <p><strong>Demo hesablar:</strong></p>
+                    <p><i class="fas fa-user-graduate"></i> Tələbə: student@kurs.com / 123456</p>
+                    <p><i class="fas fa-chalkboard-teacher"></i> Müəllim: teacher@kurs.com / 123456</p>
+                    <p><i class="fas fa-user-shield"></i> Admin: admin@kurs.com / 123456</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="hidden">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span id="currentPanelTitle">Kurs Sistemi</span>
+            </div>
+            
+            <div class="nav-user">
+                <span id="userRole" class="role-badge"></span>
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Çıxış
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Müəllim Paneli -->
+    <div id="teacherPanel" class="page hidden">
+        <div class="container">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Müəllim Paneli</h1>
+            <p class="subtitle">Dərslərinizi əlavə edin, redaktə edin və idarə edin</p>
+            
+            <div class="dashboard">
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> Yeni Dərs Əlavə Et</h3>
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label>Dərsin adı:</label>
+                            <input type="text" id="lessonName" placeholder="Dərsin adını daxil edin">
+                        </div>
+                        <div class="form-group">
+                            <label>Video linki:</label>
+                            <input type="text" id="videoLink" placeholder="YouTube, Vimeo linki">
+                        </div>
+                        <div class="form-group">
+                            <label>Dərs faylı (link):</label>
+                            <input type="text" id="lessonFile" placeholder="PDF, PPT və ya digər fayl linki">
+                        </div>
+                        <div class="form-group">
+                            <label>Dərs tarixi:</label>
+                            <input type="date" id="lessonDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Dərs təsviri:</label>
+                            <textarea id="lessonDescription" rows="3" placeholder="Dərs haqqında məlumat"></textarea>
+                        </div>
+                        <button id="uploadLessonBtn" class="btn-primary">
+                            <i class="fas fa-upload"></i> Dərsi Əlavə Et
+                        </button>
+                        <button id="clearFormBtn" class="btn-secondary">
+                            <i class="fas fa-eraser"></i> Formu Təmizlə
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-tasks"></i> Dərslərimi İdarə Et</h3>
+                        <div class="search-box">
+                            <input type="text" id="searchTeacherLesson" placeholder="Dərs axtar...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div id="teacherLessonsList" class="lessons-list">
+                        <!-- JavaScript ilə doldurulacaq -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tələbə Paneli -->
+    <div id="studentPanel" class="page hidden">
+        <div class="container">
+            <h1><i class="fas fa-user-graduate"></i> Tələbə Paneli</h1>
+            <p class="subtitle">Bütün dərsləri izləyin və materialları endirin</p>
+            
+            <!-- Tələbə Profil Məlumatları -->
+            <div class="student-profile" id="studentProfileSection">
+                <!-- JavaScript ilə doldurulacaq -->
+            </div>
+            
+            <div class="dashboard">
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h3><i class="fas fa-book-open"></i> Bütün Dərslər</h3>
+                        <div class="search-box">
+                            <input type="text" id="searchLesson" placeholder="Dərs, müəllim və ya tarixə görə axtar...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div id="studentLessonsList" class="lessons-list">
+                        <!-- JavaScript ilə doldurulacaq -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Paneli -->
+    <div id="adminPanel" class="page hidden">
+        <div class="container">
+            <h1><i class="fas fa-user-shield"></i> Admin Paneli</h1>
+            <p class="subtitle">Bütün sistemə nəzarət edin və statistikaları izləyin</p>
+            
+            <div class="dashboard">
+                <div class="card full-width">
+                    <h3><i class="fas fa-user-graduate"></i> Tələbə Qeydiyyatları</h3>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('pendingStudents')">Gözləyən Tələbələr</button>
+                        <button class="tab-btn" onclick="showTab('activeStudents')">Aktiv Tələbələr</button>
+                        <button class="tab-btn" onclick="showTab('rejectedStudents')">Rədd Edilmişlər</button>
+                    </div>
+                    
+                    <!-- Gözləyən tələbələr -->
+                    <div id="pendingStudents" class="tab-content active">
+                        <div class="search-box">
+                            <input type="text" id="searchPendingStudent" placeholder="Tələbə axtar...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div id="pendingStudentsList" class="students-list">
+                            <!-- JavaScript ilə doldurulacaq -->
+                        </div>
+                    </div>
+                    
+                    <!-- Aktiv tələbələr -->
+                    <div id="activeStudents" class="tab-content">
+                        <div class="search-box">
+                            <input type="text" id="searchActiveStudent" placeholder="Tələbə axtar...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div id="activeStudentsList" class="students-list">
+                            <!-- JavaScript ilə doldurulacaq -->
+                        </div>
+                    </div>
+                    
+                    <!-- Rədd edilmişlər -->
+                    <div id="rejectedStudents" class="tab-content">
+                        <div class="search-box">
+                            <input type="text" id="searchRejectedStudent" placeholder="Tələbə axtar...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div id="rejectedStudentsList" class="students-list">
+                            <!-- JavaScript ilə doldurulacaq -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Statistikalar</h3>
+                    <div class="stats-grid" id="adminStats">
+                        <!-- JavaScript ilə doldurulacaq -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-cogs"></i> Admin Əməliyyatları</h3>
+                    <div class="admin-actions">
+                        <button class="btn-small" onclick="showAllTeachers()">
+                            <i class="fas fa-list"></i> Bütün Müəllimlər
+                        </button>
+                        <button class="btn-small" onclick="showAllLessons()">
+                            <i class="fas fa-book"></i> Bütün Dərslər
+                        </button>
+                        <button class="btn-small btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i> Məlumatları Təmizlə
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dərs Detalları Modalı -->
+    <div id="lessonModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('lessonModal')">&times;</span>
+            <h2 id="modalLessonTitle"></h2>
+            <div class="modal-body">
+                <div class="video-preview">
+                    <div class="video-placeholder">
+                        <i class="fas fa-video"></i>
+                        <p>Video linki:</p>
+                        <a id="modalVideoLink" target="_blank" class="video-link">
+                            <i class="fas fa-external-link-alt"></i> Videoya keçid
+                        </a>
+                    </div>
+                </div>
+                <div class="lesson-details">
+                    <div class="detail-item">
+                        <strong>Müəllim:</strong>
+                        <span id="modalTeacher"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Tarix:</strong>
+                        <span id="modalDate"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Dərs materialı:</strong>
+                        <a id="modalFileLink" target="_blank" class="file-link">
+                            <i class="fas fa-download"></i> Faylı endir
+                        </a>
+                    </div>
+                    <div class="detail-item full-width">
+                        <strong>Təsvir:</strong>
+                        <p id="modalDescription"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tələbə Detalları Modalı -->
+    <div id="studentDetailsModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('studentDetailsModal')">&times;</span>
+            <h2><i class="fas fa-user-graduate"></i> Tələbə Detalları</h2>
+            <div class="modal-body">
+                <div id="studentDetailsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildiriş Modalı -->
+    <div id="notificationModal" class="modal hidden notification-modal">
+        <div class="modal-content">
+            <h3 id="notificationTitle"></h3>
+            <p id="notificationMessage"></p>
+            <div class="notification-actions">
+                <button id="notificationConfirm" class="btn-primary">Bəli</button>
+                <button id="notificationCancel" class="btn-secondary">Xeyr</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TƏLƏBƏ QEYDİYYAT SİSTEMİ
+        
+        // Demo məlumatlar
+        let demoData = {
+            teachers: [
+                { id: 1, email: "teacher@kurs.com", name: "Əli Hüseynov", password: "123456", joinDate: "2024-01-01" },
+                { id: 2, email: "muellim@kurs.com", name: "Aygün Məmmədova", password: "123456", joinDate: "2024-01-05" }
+            ],
+            students: [
+                { id: 1, email: "student@kurs.com", name: "Kamran Əliyev", password: "123456", joinDate: "2024-01-10", course: "frontend", phone: "+994 55 123 45 67" }
+            ],
+            admins: [
+                { id: 1, email: "admin@kurs.com", name: "Admin İstifadəçi", password: "123456" }
+            ],
+            pendingStudents: [
+                {
+                    id: 100,
+                    name: "Nərmin Əliyeva",
+                    email: "nermin@example.com",
+                    password: "123456",
+                    phone: "+994 55 123 45 67",
+                    course: "frontend",
+                    registerDate: "2024-01-18",
+                    status: "pending"
+                }
+            ],
+            activeStudents: [],
+            rejectedStudents: [],
+            lessons: [
+                { 
+                    id: 1, 
+                    title: "JavaScript Əsasları", 
+                    teacherId: 1, 
+                    teacherName: "Əli Hüseynov",
+                    videoLink: "https://www.youtube.com/watch?v=W6NZfCO5SIk",
+                    fileLink: "https://example.com/js-ders.pdf",
+                    date: "2024-01-15",
+                    description: "JavaScript dilinin əsas konseptləri, dəyişənlər, operatorlar və funksiyalar.",
+                    views: 45
+                }
+            ]
+        };
+
+        // Cari istifadəçi
+        let currentUser = null;
+
+        // Elementlər
+        const pages = {
+            login: document.getElementById('loginPage'),
+            teacher: document.getElementById('teacherPanel'),
+            student: document.getElementById('studentPanel'),
+            admin: document.getElementById('adminPanel')
+        };
+
+        const navbar = document.getElementById('navbar');
+        let lessonToDelete = null;
+        let pendingAction = null;
+
+        // Proqramı başlat
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            setupEventListeners();
+        });
+
+        // Tətbiqi başlat
+        function initApp() {
+            // LocalStorage-dan məlumatları yüklə
+            loadFromLocalStorage();
+            
+            // Giriş sahələrini doldur
+            document.getElementById('loginEmail').value = 'student@kurs.com';
+            document.getElementById('loginPassword').value = '123456';
+            document.getElementById('lessonDate').value = new Date().toISOString().split('T')[0];
+            
+            // Demo tələbə məlumatlarını yoxla və əlavə et
+            if (!demoData.pendingStudents || demoData.pendingStudents.length === 0) {
+                demoData.pendingStudents = [
+                    {
+                        id: 100,
+                        name: "Nərmin Əliyeva",
+                        email: "nermin@example.com",
+                        password: "123456",
+                        phone: "+994 55 123 45 67",
+                        course: "frontend",
+                        registerDate: new Date().toISOString().split('T')[0],
+                        status: "pending"
+                    }
+                ];
+            }
+        }
+
+        // Event listener-ləri qur
+        function setupEventListeners() {
+            // Giriş düyməsi
+            document.getElementById('loginBtn').addEventListener('click', handleLogin);
+            
+            // Enter düyməsi ilə daxil olma
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+            
+            // Qeydiyyat formunu göstər/gizlət
+            document.getElementById('showRegister').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+            });
+            
+            // Qeydiyyat düyməsi
+            document.getElementById('registerBtn').addEventListener('click', handleRegistration);
+            
+            // Qeydiyyatı ləğv et
+            document.getElementById('cancelRegister').addEventListener('click', function() {
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('loginForm').classList.remove('hidden');
+                clearRegistrationForm();
+            });
+            
+            // Çıxış düyməsi
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            
+            // Dərs əlavə etmə
+            document.getElementById('uploadLessonBtn').addEventListener('click', handleAddLesson);
+            
+            // Formu təmizləmə
+            document.getElementById('clearFormBtn').addEventListener('click', clearLessonForm);
+            
+            // Bildiriş modal düymələri
+            document.getElementById('notificationConfirm').addEventListener('click', confirmAction);
+            document.getElementById('notificationCancel').addEventListener('click', cancelAction);
+        }
+
+        // Giriş handler-i
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('loginRole').value;
+            
+            if (!email || !password) {
+                showNotification('Xəta', 'Zəhmət olmasa bütün sahələri doldurun!');
+                return;
+            }
+            
+            let user = null;
+            
+            if (role === 'teacher') {
+                user = demoData.teachers.find(t => t.email === email && t.password === password);
+            } else if (role === 'student') {
+                // Əvvəlcə aktiv tələbələrdə axtar
+                user = demoData.students.find(s => s.email === email && s.password === password);
+                
+                // Əgər tapılmadısa, activeStudents-də axtar
+                if (!user) {
+                    user = demoData.activeStudents.find(s => s.email === email && s.password === password);
+                    if (user) {
+                        // activeStudents-dən students array-ə əlavə et
+                        demoData.students.push({
+                            id: user.id,
+                            name: user.name,
+                            email: user.email,
+                            password: user.password,
+                            joinDate: user.registerDate,
+                            course: user.course,
+                            phone: user.phone
+                        });
+                        saveToLocalStorage();
+                    }
+                }
+            } else if (role === 'admin') {
+                user = demoData.admins.find(a => a.email === email && a.password === password);
+            }
+            
+            if (user) {
+                currentUser = { ...user, role };
+                saveToLocalStorage();
+                loginSuccess();
+            } else {
+                showNotification('Xəta', 'Email və ya şifrə yanlışdır!');
+            }
+        }
+
+        // Qeydiyyat handler-i
+        function handleRegistration() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const phone = document.getElementById('regPhone').value.trim();
+            const course = document.getElementById('regCourse').value;
+            
+            // Validasiya
+            if (!name || !email || !password || !confirmPassword || !phone || !course) {
+                showNotification('Xəta', 'Zəhmət olmasa bütün sahələri doldurun!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Xəta', 'Şifrə ən azı 6 simvoldan ibarət olmalıdır!');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Xəta', 'Şifrələr uyğun gəlmir!');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Xəta', 'Düzgün email ünvanı daxil edin!');
+                return;
+            }
+            
+            // Email-in artıq mövcud olub olmadığını yoxla
+            const emailExists = 
+                demoData.students.some(s => s.email === email) ||
+                demoData.teachers.some(t => t.email === email) ||
+                demoData.admins.some(a => a.email === email) ||
+                demoData.pendingStudents.some(p => p.email === email) ||
+                demoData.activeStudents.some(a => a.email === email) ||
+                demoData.rejectedStudents.some(r => r.email === email);
+            
+            if (emailExists) {
+                showNotification('Xəta', 'Bu email ünvanı artıq istifadə olunub!');
+                return;
+            }
+            
+            // Yeni tələbə yarat
+            const newStudent = {
+                id: demoData.pendingStudents.length > 0 ? 
+                    Math.max(...demoData.pendingStudents.map(s => s.id)) + 1 : 1000,
+                name: name,
+                email: email,
+                password: password,
+                phone: phone,
+                course: course,
+                registerDate: new Date().toISOString().split('T')[0],
+                status: 'pending'
+            };
+            
+            // Gözləyən tələbələr siyahısına əlavə et
+            demoData.pendingStudents.push(newStudent);
+            saveToLocalStorage();
+            
+            // Formu təmizlə
+            clearRegistrationForm();
+            
+            // Qeydiyyat formasını gizlə
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+            
+            showNotification('Uğurlu', 
+                'Qeydiyyatınız uğurla tamamlandı!\n' +
+                'Hesabınız admin tərəfindən təsdiqləndikdən sonra daxil ola biləcəksiniz.\n' +
+                'Email: ' + email + '\n' +
+                'Şifrə: ' + password
+            );
+        }
+
+        // Qeydiyyat formunu təmizlə
+        function clearRegistrationForm() {
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            document.getElementById('regPhone').value = '';
+            document.getElementById('regCourse').value = '';
+        }
+
+        // Email validasiyası
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Uğurlu giriş
+        function loginSuccess() {
+            pages.login.classList.add('hidden');
+            navbar.classList.remove('hidden');
+            
+            // Navbar məlumatlarını güncəllə
+            document.getElementById('userRole').textContent = 
+                currentUser.role === 'teacher' ? 'Müəllim' : 
+                currentUser.role === 'student' ? 'Tələbə' : 'Admin';
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('currentPanelTitle').textContent = 
+                currentUser.role === 'teacher' ? 'Müəllim Paneli' :
+                currentUser.role === 'student' ? 'Tələbə Paneli' : 'Admin Paneli';
+            
+            showUserPanel();
+        }
+
+        // İstifadəçi panelini göstər
+        function showUserPanel() {
+            Object.values(pages).forEach(page => {
+                if (page.id !== 'loginPage') page.classList.add('hidden');
+            });
+            
+            if (currentUser.role === 'teacher') {
+                pages.teacher.classList.remove('hidden');
+                loadTeacherLessons();
+                setupTeacherSearch();
+            } else if (currentUser.role === 'student') {
+                pages.student.classList.remove('hidden');
+                loadStudentProfile();
+                loadStudentLessons();
+                setupStudentSearch();
+            } else if (currentUser.role === 'admin') {
+                pages.admin.classList.remove('hidden');
+                loadAdminDashboard();
+            }
+        }
+
+        // Tələbə profilini yüklə
+        function loadStudentProfile() {
+            const container = document.getElementById('studentProfileSection');
+            if (!container) return;
+            
+            const courseNames = {
+                'frontend': 'Frontend Developer',
+                'backend': 'Backend Developer',
+                'fullstack': 'Fullstack Developer',
+                'design': 'Veb Dizayn'
+            };
+            
+            container.innerHTML = `
+                <div class="student-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="student-profile-info">
+                    <h2>${currentUser.name}</h2>
+                    <p><i class="fas fa-envelope"></i> ${currentUser.email}</p>
+                    <p><i class="fas fa-phone"></i> ${currentUser.phone || 'Telefon məlumatı yoxdur'}</p>
+                    <p><i class="fas fa-book"></i> ${courseNames[currentUser.course] || currentUser.course || 'Kurs məlumatı yoxdur'}</p>
+                </div>
+            `;
+        }
+
+        // Tələbə dərslərini yüklə
+        function loadStudentLessons() {
+            const container = document.getElementById('studentLessonsList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const sortedLessons = [...demoData.lessons].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (sortedLessons.length === 0) {
+                container.innerHTML = '<div class="no-data">Hələ dərs yüklənməyib.</div>';
+                return;
+            }
+            
+            sortedLessons.forEach(lesson => {
+                const lessonElement = createStudentLessonElement(lesson);
+                container.appendChild(lessonElement);
+            });
+        }
+
+        // Tələbə dərs elementi yarat
+        function createStudentLessonElement(lesson) {
+            const element = document.createElement('div');
+            element.className = 'lesson-item';
+            element.innerHTML = `
+                <div class="lesson-info">
+                    <h4>${lesson.title}</h4>
+                    <div class="lesson-meta">
+                        <span><i class="fas fa-chalkboard-teacher"></i> ${lesson.teacherName}</span>
+                        <span><i class="far fa-calendar"></i> ${formatDate(lesson.date)}</span>
+                        <span><i class="far fa-eye"></i> ${lesson.views || 0} baxış</span>
+                    </div>
+                    <p class="lesson-desc">${lesson.description || ''}</p>
+                </div>
+                <button class="action-btn view-btn" onclick="viewLesson(${lesson.id})">
+                    <i class="fas fa-play-circle"></i> İzlə
+                </button>
+            `;
+            return element;
+        }
+
+        // Müəllim dərslərini yüklə
+        function loadTeacherLessons() {
+            const container = document.getElementById('teacherLessonsList');
+            if (!container) return;
+            
+            const teacherLessons = demoData.lessons
+                .filter(lesson => lesson.teacherId === currentUser.id)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            container.innerHTML = '';
+            
+            if (teacherLessons.length === 0) {
+                container.innerHTML = '<div class="no-data">Hələ dərs yükləməmisiniz.</div>';
+                return;
+            }
+            
+            teacherLessons.forEach(lesson => {
+                const lessonElement = createTeacherLessonElement(lesson);
+                container.appendChild(lessonElement);
+            });
+        }
+
+        // Müəllim dərs elementi yarat
+        function createTeacherLessonElement(lesson) {
+            const element = document.createElement('div');
+            element.className = 'lesson-item';
+            element.innerHTML = `
+                <div class="lesson-info">
+                    <h4>${lesson.title}</h4>
+                    <div class="lesson-meta">
+                        <span><i class="far fa-calendar"></i> ${formatDate(lesson.date)}</span>
+                        <span><i class="far fa-eye"></i> ${lesson.views || 0} baxış</span>
+                    </div>
+                    <p class="lesson-desc">${lesson.description || ''}</p>
+                </div>
+                <div class="lesson-actions">
+                    <button class="action-btn view-btn" onclick="viewLesson(${lesson.id})">
+                        <i class="fas fa-eye"></i> Bax
+                    </button>
+                    <button class="action-btn edit-btn" onclick="editLesson(${lesson.id})">
+                        <i class="fas fa-edit"></i> Redaktə
+                    </button>
+                    <button class="action-btn delete-btn" onclick="showDeleteConfirm(${lesson.id})">
+                        <i class="fas fa-trash"></i> Sil
+                    </button>
+                </div>
+            `;
+            return element;
+        }
+
+        // Admin panelini yüklə
+        function loadAdminDashboard() {
+            // Statistikaları yüklə
+            loadAdminStats();
+            
+            // Tələbə qeydiyyatlarını yüklə
+            loadStudentRegistrations();
+        }
+
+        // Admin statistikalarını yüklə
+        function loadAdminStats() {
+            const container = document.getElementById('adminStats');
+            if (!container) return;
+            
+            const stats = {
+                teachers: demoData.teachers.length,
+                students: demoData.students.length + demoData.activeStudents.length,
+                pending: demoData.pendingStudents.length,
+                rejected: demoData.rejectedStudents.length,
+                lessons: demoData.lessons.length
+            };
+            
+            container.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-icon teacher">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">${stats.teachers}</span>
+                        <span class="stat-label">Müəllim</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon student">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">${stats.students}</span>
+                        <span class="stat-label">Tələbə</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">${stats.pending}</span>
+                        <span class="stat-label">Gözləyən</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon lesson">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">${stats.lessons}</span>
+                        <span class="stat-label">Dərs</span>
+                    </div>
+                </div>
+            `;
+            
+            // CSS əlavə et
+            const style = document.createElement('style');
+            style.textContent = `
+                .stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 15px;
+                }
+                .stat-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    padding: 15px;
+                    background: #f8f9fa;
+                    border-radius: 10px;
+                }
+                .stat-icon {
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                }
+                .stat-icon.teacher { background: #e3f2fd; color: #1976d2; }
+                .stat-icon.student { background: #e8f5e9; color: #388e3c; }
+                .stat-icon.pending { background: #fff3cd; color: #856404; }
+                .stat-icon.lesson { background: #f3e5f5; color: #7b1fa2; }
+                .stat-info { display: flex; flex-direction: column; }
+                .stat-number { font-size: 1.8rem; font-weight: 700; color: #333; }
+                .stat-label { font-size: 0.9rem; color: #666; }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Tələbə qeydiyyatlarını yüklə
+        function loadStudentRegistrations() {
+            loadPendingStudents();
+            loadActiveStudents();
+            loadRejectedStudents();
+            setupStudentSearch();
+        }
+
+        // Gözləyən tələbələri yüklə
+        function loadPendingStudents() {
+            const container = document.getElementById('pendingStudentsList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (demoData.pendingStudents.length === 0) {
+                container.innerHTML = '<div class="no-data">Gözləyən tələbə qeydiyyatı yoxdur.</div>';
+                return;
+            }
+            
+            demoData.pendingStudents.forEach(student => {
+                const studentElement = createStudentElement(student, 'pending');
+                container.appendChild(studentElement);
+            });
+        }
+
+        // Aktiv tələbələri yüklə
+        function loadActiveStudents() {
+            const container = document.getElementById('activeStudentsList');
+            if (!container) return;
+            
+            const allActiveStudents = [
+                ...demoData.students,
+                ...demoData.activeStudents
+            ];
+            
+            container.innerHTML = '';
+            
+            if (allActiveStudents.length === 0) {
+                container.innerHTML = '<div class="no-data">Aktiv tələbə yoxdur.</div>';
+                return;
+            }
+            
+            allActiveStudents.forEach(student => {
+                const studentElement = createStudentElement(student, 'active');
+                container.appendChild(studentElement);
+            });
+        }
+
+        // Rədd edilmiş tələbələri yüklə
+        function loadRejectedStudents() {
+            const container = document.getElementById('rejectedStudentsList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (demoData.rejectedStudents.length === 0) {
+                container.innerHTML = '<div class="no-data">Rədd edilmiş tələbə yoxdur.</div>';
+                return;
+            }
+            
+            demoData.rejectedStudents.forEach(student => {
+                const studentElement = createStudentElement(student, 'rejected');
+                container.appendChild(studentElement);
+            });
+        }
+
+        // Tələbə elementi yarat
+        function createStudentElement(student, status) {
+            const element = document.createElement('div');
+            element.className = 'student-item';
+            element.dataset.id = student.id;
+            
+            const courseNames = {
+                'frontend': 'Frontend Developer',
+                'backend': 'Backend Developer',
+                'fullstack': 'Fullstack Developer',
+                'design': 'Veb Dizayn'
+            };
+            
+            element.innerHTML = `
+                <div class="student-info">
+                    <h4>${student.name}</h4>
+                    <div class="student-meta">
+                        <span><i class="fas fa-envelope"></i> ${student.email}</span>
+                        <span><i class="fas fa-phone"></i> ${student.phone || 'Yoxdur'}</span>
+                        <span><i class="fas fa-calendar"></i> ${student.registerDate || student.joinDate || formatDate(new Date())}</span>
+                    </div>
+                    <div class="course-badge">
+                        ${courseNames[student.course] || student.course || 'Kurs məlumatı yoxdur'}
+                    </div>
+                </div>
+                <div class="student-actions">
+                    ${status === 'pending' ? `
+                        <button class="action-btn view-btn" onclick="viewStudentDetails(${student.id})">
+                            <i class="fas fa-eye"></i> Bax
+                        </button>
+                        <button class="action-btn edit-btn" onclick="approveStudent(${student.id})">
+                            <i class="fas fa-check"></i> Təsdiq et
+                        </button>
+                        <button class="action-btn delete-btn" onclick="rejectStudent(${student.id})">
+                            <i class="fas fa-times"></i> Rədd et
+                        </button>
+                    ` : status === 'active' ? `
+                        <button class="action-btn view-btn" onclick="viewStudentDetails(${student.id})">
+                            <i class="fas fa-eye"></i> Detallar
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deactivateStudent(${student.id})">
+                            <i class="fas fa-user-slash"></i> Deaktiv et
+                        </button>
+                    ` : `
+                        <button class="action-btn view-btn" onclick="viewStudentDetails(${student.id})">
+                            <i class="fas fa-eye"></i> Bax
+                        </button>
+                        <button class="action-btn edit-btn" onclick="restoreStudent(${student.id})">
+                            <i class="fas fa-redo"></i> Bərpa et
+                        </button>
+                    `}
+                </div>
+            `;
+            
+            return element;
+        }
+
+        // Tab göstərmə
+        function showTab(tabId) {
+            // Bütün tab düymələrindən aktiv classını sil
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Bütün tab content-ləri gizlət
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Aktiv tab düyməsinə active class əlavə et
+            event.target.classList.add('active');
+            
+            // Aktiv tab content-i göstər
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Tələbə detallarına bax
+        function viewStudentDetails(studentId) {
+            let student = null;
+            let status = '';
+            
+            // Tələbəni tap
+            student = demoData.pendingStudents.find(s => s.id === studentId);
+            if (student) status = 'pending';
+            
+            if (!student) {
+                student = demoData.activeStudents.find(s => s.id === studentId);
+                if (student) status = 'active';
+            }
+            
+            if (!student) {
+                student = demoData.rejectedStudents.find(s => s.id === studentId);
+                if (student) status = 'rejected';
+            }
+            
+            if (!student) {
+                student = demoData.students.find(s => s.id === studentId);
+                if (student) status = 'active';
+            }
+            
+            if (!student) {
+                showNotification('Xəta', 'Tələbə tapılmadı!');
+                return;
+            }
+            
+            const courseNames = {
+                'frontend': 'Frontend Developer',
+                'backend': 'Backend Developer',
+                'fullstack': 'Fullstack Developer',
+                'design': 'Veb Dizayn'
+            };
+            
+            const statusText = {
+                'pending': 'Gözləyən',
+                'active': 'Aktiv',
+                'rejected': 'Rədd edilmiş'
+            };
+            
+            const statusClass = {
+                'pending': 'status-pending',
+                'active': 'status-active',
+                'rejected': 'status-rejected'
+            };
+            
+            const modal = document.getElementById('studentDetailsModal');
+            const content = modal.querySelector('#studentDetailsContent');
+            
+            content.innerHTML = `
+                <div class="detail-grid">
+                    <div class="detail-field">
+                        <label>Ad və Soyad:</label>
+                        <span>${student.name}</span>
+                    </div>
+                    <div class="detail-field">
+                        <label>Email:</label>
+                        <span>${student.email}</span>
+                    </div>
+                    <div class="detail-field">
+                        <label>Telefon:</label>
+                        <span>${student.phone || 'Yoxdur'}</span>
+                    </div>
+                    <div class="detail-field">
+                        <label>Kurs:</label>
+                        <span>${courseNames[student.course] || student.course || 'Məlumat yoxdur'}</span>
+                    </div>
+                    <div class="detail-field">
+                        <label>Qeydiyyat tarixi:</label>
+                        <span>${student.registerDate || student.joinDate || 'Məlumat yoxdur'}</span>
+                    </div>
+                    <div class="detail-field">
+                        <label>Status:</label>
+                        <span class="student-status ${statusClass[status]}">
+                            ${statusText[status]}
+                        </span>
+                    </div>
+                </div>
+                
+                ${status === 'pending' ? `
+                    <div class="form-actions">
+                        <button class="btn-primary" onclick="approveStudent(${student.id})">
+                            <i class="fas fa-check"></i> Təsdiq et və aktivləşdir
+                        </button>
+                        <button class="btn-danger" onclick="rejectStudent(${student.id})">
+                            <i class="fas fa-times"></i> Rədd et
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Tələbəni təsdiq et
+        function approveStudent(studentId) {
+            const studentIndex = demoData.pendingStudents.findIndex(s => s.id === studentId);
+            if (studentIndex === -1) return;
+            
+            const student = demoData.pendingStudents[studentIndex];
+            
+            // Active students array-ə əlavə et
+            demoData.activeStudents.push({
+                ...student,
+                status: 'active',
+                approvedDate: new Date().toISOString().split('T')[0],
+                approvedBy: currentUser.name
+            });
+            
+            // Gözləyən siyahıdan sil
+            demoData.pendingStudents.splice(studentIndex, 1);
+            
+            saveToLocalStorage();
+            loadStudentRegistrations();
+            
+            // Tələbə detalları modalını bağla
+            closeModal('studentDetailsModal');
+            
+            showNotification('Uğurlu', 
+                `${student.name} adlı tələbə təsdiqləndi və aktivləşdirildi!\n` +
+                `Tələbə artıq ${student.email} emaili ilə daxil ola bilər.`
+            );
+        }
+
+        // Tələbəni rədd et
+        function rejectStudent(studentId) {
+            const studentIndex = demoData.pendingStudents.findIndex(s => s.id === studentId);
+            if (studentIndex === -1) return;
+            
+            const student = demoData.pendingStudents[studentIndex];
+            
+            // Rədd edilmişlər siyahısına əlavə et
+            demoData.rejectedStudents.push({
+                ...student,
+                status: 'rejected',
+                rejectedDate: new Date().toISOString().split('T')[0],
+                rejectedBy: currentUser.name,
+                rejectionReason: 'Admin tərəfindən rədd edildi'
+            });
+            
+            // Gözləyən siyahıdan sil
+            demoData.pendingStudents.splice(studentIndex, 1);
+            
+            saveToLocalStorage();
+            loadStudentRegistrations();
+            
+            // Tələbə detalları modalını bağla
+            closeModal('studentDetailsModal');
+            
+            showNotification('Məlumat', 
+                `${student.name} adlı tələbə rədd edildi.\n` +
+                `Tələbə qeydiyyatdan keçə bilməz.`
+            );
+        }
+
+        // Aktiv tələbəni deaktiv et
+        function deactivateStudent(studentId) {
+            if (!confirm('Bu tələbəni deaktiv etmək istədiyinizə əminsiniz?\nTələbə artıq sistemə daxil ola bilməyəcək.')) {
+                return;
+            }
+            
+            // Students array-dən sil
+            const studentIndex = demoData.students.findIndex(s => s.id === studentId);
+            if (studentIndex !== -1) {
+                demoData.students.splice(studentIndex, 1);
+            }
+            
+            // Active students-dən sil
+            const activeIndex = demoData.activeStudents.findIndex(s => s.id === studentId);
+            if (activeIndex !== -1) {
+                demoData.activeStudents.splice(activeIndex, 1);
+            }
+            
+            saveToLocalStorage();
+            loadStudentRegistrations();
+            
+            showNotification('Uğurlu', 'Tələbə deaktiv edildi.');
+        }
+
+        // Rədd edilmiş tələbəni bərpa et
+        function restoreStudent(studentId) {
+            const studentIndex = demoData.rejectedStudents.findIndex(s => s.id === studentId);
+            if (studentIndex === -1) return;
+            
+            const student = demoData.rejectedStudents[studentIndex];
+            
+            // Gözləyən siyahıya geri qaytar
+            demoData.pendingStudents.push({
+                ...student,
+                status: 'pending',
+                rejectionReason: undefined,
+                rejectedDate: undefined,
+                rejectedBy: undefined
+            });
+            
+            // Rədd edilmiş siyahıdan sil
+            demoData.rejectedStudents.splice(studentIndex, 1);
+            
+            saveToLocalStorage();
+            loadStudentRegistrations();
+            
+            showNotification('Uğurlu', 'Tələbə qeydiyyatı bərpa edildi və yenidən gözləyən siyahıya əlavə olundu.');
+        }
+
+        // Tələbə axtarışı
+        function setupStudentSearch() {
+            // Gözləyən tələbələr axtarışı
+            const pendingSearch = document.getElementById('searchPendingStudent');
+            if (pendingSearch) {
+                pendingSearch.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const students = document.querySelectorAll('#pendingStudentsList .student-item');
+                    
+                    students.forEach(student => {
+                        const name = student.querySelector('h4').textContent.toLowerCase();
+                        const email = student.querySelector('.student-meta').textContent.toLowerCase();
+                        const matches = name.includes(searchTerm) || email.includes(searchTerm);
+                        student.style.display = matches ? 'flex' : 'none';
+                    });
+                });
+            }
+            
+            // Aktiv tələbələr axtarışı
+            const activeSearch = document.getElementById('searchActiveStudent');
+            if (activeSearch) {
+                activeSearch.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const students = document.querySelectorAll('#activeStudentsList .student-item');
+                    
+                    students.forEach(student => {
+                        const name = student.querySelector('h4').textContent.toLowerCase();
+                        const email = student.querySelector('.student-meta').textContent.toLowerCase();
+                        const matches = name.includes(searchTerm) || email.includes(searchTerm);
+                        student.style.display = matches ? 'flex' : 'none';
+                    });
+                });
+            }
+            
+            // Rədd edilmiş tələbələr axtarışı
+            const rejectedSearch = document.getElementById('searchRejectedStudent');
+            if (rejectedSearch) {
+                rejectedSearch.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const students = document.querySelectorAll('#rejectedStudentsList .student-item');
+                    
+                    students.forEach(student => {
+                        const name = student.querySelector('h4').textContent.toLowerCase();
+                        const email = student.querySelector('.student-meta').textContent.toLowerCase();
+                        const matches = name.includes(searchTerm) || email.includes(searchTerm);
+                        student.style.display = matches ? 'flex' : 'none';
+                    });
+                });
+            }
+        }
+
+        // Müəllim axtarışı
+        function setupTeacherSearch() {
+            const searchInput = document.getElementById('searchTeacherLesson');
+            if (!searchInput) return;
+            
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const lessons = document.querySelectorAll('#teacherLessonsList .lesson-item');
+                
+                lessons.forEach(lesson => {
+                    const title = lesson.querySelector('h4').textContent.toLowerCase();
+                    const desc = lesson.querySelector('.lesson-desc').textContent.toLowerCase();
+                    const matches = title.includes(searchTerm) || desc.includes(searchTerm);
+                    lesson.style.display = matches ? 'flex' : 'none';
+                });
+            });
+        }
+
+        // Tələbə dərs axtarışı
+        function setupStudentSearch() {
+            const searchInput = document.getElementById('searchLesson');
+            if (!searchInput) return;
+            
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const lessons = document.querySelectorAll('#studentLessonsList .lesson-item');
+                
+                lessons.forEach(lesson => {
+                    const title = lesson.querySelector('h4').textContent.toLowerCase();
+                    const teacher = lesson.querySelector('.lesson-meta').textContent.toLowerCase();
+                    const desc = lesson.querySelector('.lesson-desc').textContent.toLowerCase();
+                    
+                    const matches = title.includes(searchTerm) || teacher.includes(searchTerm) || desc.includes(searchTerm);
+                    lesson.style.display = matches ? 'flex' : 'none';
+                });
+            });
+        }
+
+        // Dərs əlavə et
+        function handleAddLesson() {
+            const title = document.getElementById('lessonName').value.trim();
+            const videoLink = document.getElementById('videoLink').value.trim();
+            const fileLink = document.getElementById('lessonFile').value.trim();
+            const date = document.getElementById('lessonDate').value;
+            const description = document.getElementById('lessonDescription').value.trim();
+            
+            if (!title || !videoLink || !date) {
+                showNotification('Xəta', 'Dərs adı, video linki və tarix mütləqdir!');
+                return;
+            }
+            
+            const newLesson = {
+                id: demoData.lessons.length > 0 ? Math.max(...demoData.lessons.map(l => l.id)) + 1 : 1,
+                title: title,
+                teacherId: currentUser.id,
+                teacherName: currentUser.name,
+                videoLink: videoLink,
+                fileLink: fileLink || '#',
+                date: date,
+                description: description || 'Dərs haqqında məlumat',
+                views: 0
+            };
+            
+            demoData.lessons.push(newLesson);
+            
+            saveToLocalStorage();
+            clearLessonForm();
+            loadTeacherLessons();
+            
+            showNotification('Uğurlu', 'Dərs uğurla əlavə edildi!');
+        }
+
+        // Dərs formunu təmizlə
+        function clearLessonForm() {
+            document.getElementById('lessonName').value = '';
+            document.getElementById('videoLink').value = '';
+            document.getElementById('lessonFile').value = '';
+            document.getElementById('lessonDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('lessonDescription').value = '';
+        }
+
+        // Dərsə bax
+        function viewLesson(lessonId) {
+            const lesson = demoData.lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+            
+            // Baxış sayını artır
+            lesson.views = (lesson.views || 0) + 1;
+            saveToLocalStorage();
+            
+            // Modal məlumatlarını doldur
+            document.getElementById('modalLessonTitle').textContent = lesson.title;
+            document.getElementById('modalTeacher').textContent = lesson.teacherName;
+            document.getElementById('modalDate').textContent = formatDate(lesson.date);
+            document.getElementById('modalVideoLink').href = lesson.videoLink;
+            document.getElementById('modalVideoLink').textContent = 'Videoya keçid';
+            document.getElementById('modalFileLink').href = lesson.fileLink;
+            document.getElementById('modalDescription').textContent = lesson.description;
+            
+            document.getElementById('lessonModal').classList.remove('hidden');
+        }
+
+        // Dərsi redaktə et
+        function editLesson(lessonId) {
+            const lesson = demoData.lessons.find(l => l.id === lessonId);
+            if (!lesson || lesson.teacherId !== currentUser.id) {
+                showNotification('Xəta', 'Bu dərsi redaktə edə bilməzsiniz!');
+                return;
+            }
+            
+            // Redaktə formasını doldur
+            document.getElementById('editLessonId')?.value = lesson.id;
+            document.getElementById('editLessonName')?.value = lesson.title;
+            document.getElementById('editVideoLink')?.value = lesson.videoLink;
+            document.getElementById('editFileLink')?.value = lesson.fileLink;
+            document.getElementById('editLessonDate')?.value = lesson.date;
+            document.getElementById('editLessonDescription')?.value = lesson.description;
+            
+            // Redaktə modalını göstər
+            showNotification('Redaktə', 'Dərsi redaktə etmək üçün form hazırlanır...');
+            setTimeout(() => {
+                // Burada redaktə modalını göstərmək lazımdır
+                // Sadəlik üçün düzəlişi birbaşa edək
+                const newTitle = prompt('Yeni dərs adı:', lesson.title);
+                if (newTitle && newTitle.trim() !== '') {
+                    lesson.title = newTitle.trim();
+                    saveToLocalStorage();
+                    loadTeacherLessons();
+                    showNotification('Uğurlu', 'Dərs adı yeniləndi!');
+                }
+            }, 500);
+        }
+
+        // Silmə təsdiqini göstər
+        function showDeleteConfirm(lessonId) {
+            lessonToDelete = lessonId;
+            const lesson = demoData.lessons.find(l => l.id === lessonId);
+            
+            showNotification(
+                'Dərsi sil',
+                `"${lesson.title}" adlı dərsi silmək istədiyinizə əminsiniz? Bu əməliyyat geri qaytarıla bilməz.`,
+                'delete'
+            );
+        }
+
+        // Dərsi sil
+        function handleDeleteLesson() {
+            if (!lessonToDelete) return;
+            
+            const lessonIndex = demoData.lessons.findIndex(l => l.id === lessonToDelete);
+            if (lessonIndex !== -1) {
+                demoData.lessons.splice(lessonIndex, 1);
+                saveToLocalStorage();
+                loadTeacherLessons();
+                showNotification('Uğurlu', 'Dərs uğurla silindi!');
+            }
+            
+            lessonToDelete = null;
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        // Modalı bağla
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Bildiriş göstər
+        function showNotification(title, message, actionType = null) {
+            document.getElementById('notificationTitle').textContent = title;
+            document.getElementById('notificationMessage').textContent = message;
+            
+            if (actionType === 'delete') {
+                pendingAction = 'delete';
+                document.getElementById('notificationConfirm').style.display = 'block';
+                document.getElementById('notificationCancel').style.display = 'block';
+                document.getElementById('notificationCancel').textContent = 'Xeyr';
+            } else {
+                pendingAction = null;
+                document.getElementById('notificationConfirm').style.display = 'none';
+                document.getElementById('notificationCancel').style.display = 'block';
+                document.getElementById('notificationCancel').textContent = 'Bağla';
+            }
+            
+            document.getElementById('notificationModal').classList.remove('hidden');
+        }
+
+        // Bildiriş təsdiqi
+        function confirmAction() {
+            if (pendingAction === 'delete') {
+                handleDeleteLesson();
+            }
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        // Bildiriş ləğvi
+        function cancelAction() {
+            pendingAction = null;
+            lessonToDelete = null;
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        // Çıxış
+        function handleLogout() {
+            currentUser = null;
+            
+            Object.values(pages).forEach(page => page.classList.add('hidden'));
+            navbar.classList.add('hidden');
+            pages.login.classList.remove('hidden');
+            
+            // Formu təmizlə
+            document.getElementById('loginEmail').value = 'student@kurs.com';
+            document.getElementById('loginPassword').value = '123456';
+        }
+
+        // Tarixi formatla
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('az-AZ', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch {
+                return dateString;
+            }
+        }
+
+        // Admin funksiyaları
+        function showAllTeachers() {
+            let message = 'MÜƏLLİMLƏR:\n\n';
+            demoData.teachers.forEach((teacher, index) => {
+                const lessonCount = demoData.lessons.filter(l => l.teacherId === teacher.id).length;
+                message += `${index + 1}. ${teacher.name} (${teacher.email})\n`;
+                message += `   Dərs sayı: ${lessonCount}\n\n`;
+            });
+            alert(message);
+        }
+
+        function showAllLessons() {
+            let message = 'BÜTÜN DƏRSLƏR:\n\n';
+            demoData.lessons.forEach((lesson, index) => {
+                message += `${index + 1}. ${lesson.title}\n`;
+                message += `   Müəllim: ${lesson.teacherName}\n`;
+                message += `   Tarix: ${formatDate(lesson.date)}\n`;
+                message += `   Baxış: ${lesson.views || 0}\n\n`;
+            });
+            alert(message);
+        }
+
+        function clearAllData() {
+            if (confirm('BÜTÜN MƏLUMATLARI SİLMƏK İSTƏDİYİNİZƏ ƏMİNSİNİZ?\n\nBu əməliyyat bütün dərsləri, müəllimləri və tələbələri siləcək (adminlər saxlanılacaq). Bu əməliyyat geri qaytarıla bilməz!')) {
+                demoData = {
+                    teachers: [
+                        { id: 1, email: "teacher@kurs.com", name: "Əli Hüseynov", password: "123456", joinDate: "2024-01-01" },
+                        { id: 2, email: "muellim@kurs.com", name: "Aygün Məmmədova", password: "123456", joinDate: "2024-01-05" }
+                    ],
+                    students: [
+                        { id: 1, email: "student@kurs.com", name: "Kamran Əliyev", password: "123456", joinDate: "2024-01-10", course: "frontend", phone: "+994 55 123 45 67" }
+                    ],
+                    admins: demoData.admins,
+                    pendingStudents: [
+                        {
+                            id: 100,
+                            name: "Nərmin Əliyeva",
+                            email: "nermin@example.com",
+                            password: "123456",
+                            phone: "+994 55 123 45 67",
+                            course: "frontend",
+                            registerDate: new Date().toISOString().split('T')[0],
+                            status: "pending"
+                        }
+                    ],
+                    activeStudents: [],
+                    rejectedStudents: [],
+                    lessons: [
+                        { 
+                            id: 1, 
+                            title: "JavaScript Əsasları", 
+                            teacherId: 1, 
+                            teacherName: "Əli Hüseynov",
+                            videoLink: "https://www.youtube.com/watch?v=W6NZfCO5SIk",
+                            fileLink: "https://example.com/js-ders.pdf",
+                            date: "2024-01-15",
+                            description: "JavaScript dilinin əsas konseptləri, dəyişənlər, operatorlar və funksiyalar.",
+                            views: 45
+                        }
+                    ]
+                };
+                
+                saveToLocalStorage();
+                loadAdminDashboard();
+                showNotification('Uğurlu', 'Bütün məlumatlar təmizləndi!\nDemo hesablar geri qaytarıldı.');
+            }
+        }
+
+        // LocalStorage funksiyaları
+        function saveToLocalStorage() {
+            localStorage.setItem('kursSystemData', JSON.stringify(demoData));
+            if (currentUser) {
+                localStorage.setItem('kursCurrentUser', JSON.stringify(currentUser));
+            }
+        }
+
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem('kursSystemData');
+            const savedUser = localStorage.getItem('kursCurrentUser');
+            
+            if (savedData) {
+                demoData = JSON.parse(savedData);
+            }
+            
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                if (currentUser) {
+                    loginSuccess();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
